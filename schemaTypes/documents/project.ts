@@ -40,7 +40,7 @@ export const project = defineType({
           {title: 'Creative', value: 'creative'},
         ],
       },
-      initialValue: ['standard', 'creative'],
+      initialValue: ['creative'],
       validation: (rule) => rule.required().min(1),
     }),
     defineField({

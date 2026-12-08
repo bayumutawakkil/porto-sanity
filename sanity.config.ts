@@ -5,7 +5,14 @@ import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
 import {portfolioTheme} from './theme'
 
-const SINGLETON_TYPES = new Set(['siteSettings', 'standardHome', 'creativeHome'])
+const SINGLETON_TYPES = new Set(['siteSettings', 'creativeHome'])
+const HIDDEN_NEW_DOC_TYPES = new Set([
+  'siteSettings',
+  'creativeHome',
+  'standardHome',
+  'profile',
+  'education',
+])
 
 export default defineConfig({
   name: 'default',
@@ -23,22 +30,10 @@ export default defineConfig({
     templates: (templates) => [
       ...templates.filter((template) => !SINGLETON_TYPES.has(template.schemaType)),
       {
-        id: 'project-standard',
-        title: 'Project (Standard)',
-        schemaType: 'project',
-        value: {sites: ['standard']},
-      },
-      {
         id: 'project-creative',
         title: 'Project (Creative)',
         schemaType: 'project',
         value: {sites: ['creative']},
-      },
-      {
-        id: 'skill-category-standard',
-        title: 'Skill category (Standard)',
-        schemaType: 'skillCategory',
-        value: {sites: ['standard']},
       },
       {
         id: 'skill-category-creative',
@@ -52,7 +47,7 @@ export default defineConfig({
   document: {
     newDocumentOptions: (prev, {creationContext}) => {
       if (creationContext.type === 'global') {
-        return prev.filter((template) => !SINGLETON_TYPES.has(template.schemaType))
+        return prev.filter((template) => !HIDDEN_NEW_DOC_TYPES.has(template.schemaType))
       }
       return prev
     },
