@@ -1,9 +1,28 @@
-# Sanity Page Builder Studio
+# Portfolio Sanity Studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open-source real-time content editing environment connected to the Sanity backend.
+Content backend for the **standard** (Next.js) and **creative** (Astro) portfolio sites.
 
-Now you can do the following things:
+## Develop
 
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- [Join the Sanity community](https://www.sanity.io/community/join?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+```bash
+npm run dev
+```
+
+Studio runs at `http://localhost:3333`.
+
+## Content model
+
+Shared identity, SEO, social links, resume, and both navs live in **Site settings**.
+
+Section copy is split by surface:
+
+- **Standard home** — hero, about, work, skills, experience, education, contact
+- **Creative home** — hero, work, skills, learning strip
+
+Reusable records:
+
+- **Projects** — cards + case study; `Show on` chooses standard, creative, or both
+- **Skill categories** — qualitative levels for standard, optional 0–100 score for creative
+- **Experience** and **Education**
+
+Singleton IDs: `siteSettings`, `standardHome`, `creativeHome`.

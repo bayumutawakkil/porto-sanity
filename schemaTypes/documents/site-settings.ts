@@ -1,0 +1,166 @@
+import {CogIcon} from '@sanity/icons/Cog'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+import {siteSettingsInitial} from '../defaults'
+
+export const siteSettings = defineType({
+  name: 'siteSettings',
+  title: 'Site settings',
+  type: 'document',
+  icon: CogIcon,
+  groups: [
+    {name: 'identity', title: 'Identity', default: true},
+    {name: 'contact', title: 'Contact'},
+    {name: 'seo', title: 'SEO'},
+    {name: 'social', title: 'Social'},
+    {name: 'navigation', title: 'Navigation'},
+    {name: 'assets', title: 'Assets'},
+  ],
+  fields: [
+    defineField({
+      name: 'displayName',
+      title: 'Display name',
+      type: 'string',
+      group: 'identity',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'givenName',
+      title: 'Given name',
+      type: 'string',
+      group: 'identity',
+    }),
+    defineField({
+      name: 'familyName',
+      title: 'Family name',
+      type: 'string',
+      group: 'identity',
+    }),
+    defineField({
+      name: 'role',
+      title: 'Role',
+      type: 'string',
+      group: 'identity',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'organization',
+      title: 'Organization',
+      type: 'string',
+      group: 'identity',
+      description: 'University, company, or other affiliation.',
+    }),
+    defineField({
+      name: 'mark',
+      title: 'Brand mark',
+      type: 'string',
+      group: 'identity',
+      description: 'Short initials for logos, e.g. BM.',
+    }),
+    defineField({
+      name: 'brandLabel',
+      title: 'Brand label',
+      type: 'string',
+      group: 'identity',
+      description: 'Navbar wordmark, e.g. bayumutawakkil.dev',
+    }),
+    defineField({
+      name: 'portrait',
+      title: 'Portrait',
+      type: 'image',
+      group: 'identity',
+      options: {hotspot: true},
+    }),
+    defineField({
+      name: 'email',
+      title: 'Email',
+      type: 'string',
+      group: 'contact',
+      validation: (rule) => rule.required().email(),
+    }),
+    defineField({
+      name: 'location',
+      title: 'Location',
+      type: 'string',
+      group: 'contact',
+    }),
+    defineField({
+      name: 'availability',
+      title: 'Availability',
+      type: 'string',
+      group: 'contact',
+      options: {
+        list: [
+          {title: 'Open', value: 'open'},
+          {title: 'Limited', value: 'limited'},
+          {title: 'Unavailable', value: 'unavailable'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'open',
+    }),
+    defineField({
+      name: 'availabilityLabel',
+      title: 'Availability label',
+      type: 'string',
+      group: 'contact',
+      description: 'Public-facing status, e.g. Open to internship and freelance work.',
+    }),
+    defineField({
+      name: 'siteUrl',
+      title: 'Site URL',
+      type: 'url',
+      group: 'seo',
+      validation: (rule) =>
+        rule.uri({
+          allowRelative: false,
+          scheme: ['http', 'https'],
+        }),
+    }),
+    defineField({
+      name: 'seo',
+      title: 'Default SEO',
+      type: 'seo',
+      group: 'seo',
+    }),
+    defineField({
+      name: 'keywords',
+      title: 'Keywords',
+      type: 'array',
+      group: 'seo',
+      of: [defineArrayMember({type: 'string'})],
+      options: {layout: 'tags'},
+    }),
+    defineField({
+      name: 'socialLinks',
+      title: 'Social links',
+      type: 'array',
+      group: 'social',
+      of: [defineArrayMember({type: 'socialLink'})],
+    }),
+    defineField({
+      name: 'standardNav',
+      title: 'Standard navigation',
+      type: 'array',
+      group: 'navigation',
+      of: [defineArrayMember({type: 'navLink'})],
+    }),
+    defineField({
+      name: 'creativeNav',
+      title: 'Creative navigation',
+      type: 'array',
+      group: 'navigation',
+      of: [defineArrayMember({type: 'navLink'})],
+    }),
+    defineField({
+      name: 'resume',
+      title: 'Resume / CV',
+      type: 'file',
+      group: 'assets',
+      options: {accept: '.pdf'},
+    }),
+  ],
+  initialValue: siteSettingsInitial,
+  preview: {
+    select: {title: 'displayName', subtitle: 'role', media: 'portrait'},
+  },
+})
